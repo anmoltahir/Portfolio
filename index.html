@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOUR NAME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+/* git remote add origin https://github.com/anmoltahir/Portfolio.git
+   git branch -M main
+   git push -u origin main */
+   
+<!-- ===== WORLD (fixed background) ===== -->
+<div class="world" aria-hidden="true">
+  <div class="sky"></div>
+  <canvas id="stars"></canvas>
+  <div class="horizon-glow"></div>
+  <svg class="dune far"  viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 400V250L180 250L330 120L480 250L760 250L930 90L1100 250L1440 250V400Z"/></svg>
+  <svg class="dune mid"  viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 400V300C200 240 340 320 560 280S900 230 1100 290 1340 300 1440 270V400Z"/></svg>
+  <svg class="dune near" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 400V340C240 290 420 350 700 320S1100 280 1440 330V400Z"/></svg>
+</div>
+<canvas id="glitter" aria-hidden="true"></canvas>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ===== HUD ===== -->
+<header class="hud">
+  <a class="hud-brand" href="#start"><i></i> YOUR NAME</a>
+  <div class="hud-level"><span id="lvlNum">LEVEL 01</span><b id="lvlName">START</b></div>
+  <div class="xp"><span id="xpbar"></span></div>
+</header>
+<nav class="rail" id="rail" aria-label="Sections"><div class="rail-line"><span id="railFill"></span></div><div class="rail-orb" id="railOrb"></div></nav>
+
+<main>
+<!-- ===== 01 START ===== -->
+<section id="start" class="lvl hero" data-label="START">
+  <div class="sun" id="sun"><div class="ticks"></div><div class="core"></div></div>
+  <div class="hero-copy" id="heroCopy">
+    <p class="mono hello">// PLAYER ONE</p>
+    <h1 class="name" id="name" data-name="YOUR NAME" aria-label="YOUR NAME"></h1>
+    <p class="role mono">I am a <span id="typed"></span><i class="caret"></i></p>
+    <div class="cta-row">
+      <a class="btn" href="#about" data-jump>Begin <span>↓</span></a>
+      <a class="btn ghost" href="#vault" data-jump>Skip to projects</a>
+    </div>
+  </div>
+  <a class="scroll-cue mono" href="#about" data-jump><span>SCROLL</span><i></i></a>
+</section>
+
+<!-- ===== 02 ABOUT ===== -->
+<section id="about" class="lvl" data-label="ABOUT">
+  <div class="wrap about-grid">
+    <div class="card portrait rv">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="photo">
+        <b>Y</b>
+        <!-- Add your photo as assets/me.jpg and it will show here -->
+        <img src="assets/me.jpg" alt="Me" onerror="this.remove()">
+      </div>
+      <div class="id mono"><span>CLASS</span> Creative Developer</div>
+      <div class="id mono"><span>BASE</span> Toronto, ON</div>
+      <div class="id mono"><span>STATUS</span> <em>● Online</em></div>
+    </div>
+
+    <div class="about-text">
+      <p class="mono kicker rv">// 02 · CHARACTER SHEET</p>
+      <h2 class="h2 rv" style="--d:.08s">About me</h2>
+      <p class="lead rv" style="--d:.16s">
+        EDIT ME: Write two or three sentences about you here. Who you are, what you love building,
+        and what you are learning right now.
+      </p>
+
+      <div class="stats rv" style="--d:.24s">
+        <div><b data-count="4">0</b><span class="mono">PROJECTS</span></div>
+        <div><b data-count="12">0</b><span class="mono">MONTHS CODING</span></div>
+        <div><b data-count="100" data-suffix="%">0</b><span class="mono">CURIOSITY</span></div>
+      </div>
+
+      <div class="skills rv" style="--d:.32s">
+        <div class="skill" style="--lvl:80%"><span class="mono">HTML</span><div class="bar"><i></i></div><em class="mono">80</em></div>
+        <div class="skill" style="--lvl:70%"><span class="mono">CSS</span><div class="bar"><i></i></div><em class="mono">70</em></div>
+        <div class="skill" style="--lvl:60%"><span class="mono">JAVASCRIPT</span><div class="bar"><i></i></div><em class="mono">60</em></div>
+        <div class="skill" style="--lvl:45%"><span class="mono">GIT</span><div class="bar"><i></i></div><em class="mono">45</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 VAULT ===== -->
+<section id="vault" class="lvl" data-label="VAULT">
+  <div class="wrap">
+    <p class="mono kicker center rv">// 03 · THE VAULT</p>
+    <h2 class="h2 center rv" style="--d:.08s">Break the seal</h2>
+    <p class="sub center rv" style="--d:.16s">Every artifact holds something I built. Click one to open it.</p>
+    <div class="vault" id="vault-grid"></div>
+  </div>
+</section>
+
+<!-- ===== 04 CONTACT ===== -->
+<section id="contact" class="lvl end" data-label="END">
+  <div class="wrap center">
+    <p class="mono kicker rv">// 04 · FINAL LEVEL</p>
+    <h2 class="big rv" style="--d:.08s">Thanks for<br>playing.</h2>
+    <p class="sub rv" style="--d:.16s">Want to build something together? Say hi.</p>
+    <div class="cta-row rv" style="--d:.24s">
+      <a class="btn" href="mailto:you@email.com">Email me</a>
+      <a class="btn ghost" href="https://github.com/YOURUSERNAME" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="#start" data-jump>Play again ↑</a>
+    </div>
+    <p class="mono foot">© <span id="yr"></span> YOUR NAME</p>
+  </div>
+</section>
+</main>
+
+<!-- ===== PROJECT VIEWER ===== -->
+<div class="viewer" id="viewer">
+  <div class="vwin">
+    <div class="vbar"><b id="vtitle"></b><a id="vfull" href="#" target="_blank" rel="noopener">Open full page</a><button class="x" id="vclose">Close</button></div>
+    <iframe id="vframe" title="Project"></iframe>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
