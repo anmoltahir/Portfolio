@@ -1,12 +1,5 @@
-SETUP
-1. Unzip, open the "my-world" folder in VS Code (File > Open Folder).
-2. Install the "Live Server" extension, right-click index.html > Open with Live Server.
+**A Note on Development**
 
-EDIT YOUR STUFF
-- Name: index.html -> search "YOUR NAME" (a few places, incl. data-name on the big title).
-- About text, skills, email, GitHub link: index.html (look for EDIT ME / YOUR).
-- Your photo: save it as assets/me.jpg (it shows in the character card automatically).
-- Typing words + project boxes: top of js/main.js.
-- Projects: each one is a folder in /projects/ with an index.html. Replace the placeholders.
-  Add more boxes by adding a line in PROJECTS (js/main.js).
-- Colors: top of css/style.css.
+The overall website was built through a vibe-coding approach, using AI-assisted tools to help shape the design and structure. However, the projects, their underlying logic, problem-solving approaches, and code implementations are my original work. Each project reflects my own thought process, creativity, and understanding of how I approach and solve problems as a developer.
+
+The tools may have helped bring the website together, but the ideas, experimentation, and work behind the projects are my own.
