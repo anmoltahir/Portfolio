@@ -1,5 +1,100 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project 4 (placeholder)</title>
-<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#eef3f8;color:#081a57;text-align:center;padding:24px}code{background:#c5d3e0;padding:2px 8px;border-radius:6px}</style></head>
-<body><div><h1>Project 4 goes here</h1><p>Replace this file with your own code.<br>Folder: <code>projects/project-4/</code><br>Main file must be <code>index.html</code></p></div></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--egy2:#2a56e8;--stone:#7F9BB5;--stone-soft:#cfdbe7;--scar:#FF2400;--ink:#03060f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;overflow:hidden;
+  color:var(--stone-soft);font-family:'Space Grotesk',system-ui,sans-serif;
+  background:
+    radial-gradient(55vmax 40vmax at 50% 0%,rgba(42,86,232,.30),transparent 62%),
+    radial-gradient(50vmax 35vmax at 50% 115%,rgba(255,36,0,.22),transparent 60%),
+    var(--ink);
+}
+body::before{content:"";position:fixed;inset:-50%;pointer-events:none;
+  background-image:linear-gradient(45deg,rgba(127,155,181,.07) 1px,transparent 1px),linear-gradient(-45deg,rgba(127,155,181,.07) 1px,transparent 1px);
+  background-size:56px 56px;animation:slide 40s linear infinite}
+@keyframes slide{to{transform:translate(56px,56px)}}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase}
+main{position:relative;width:min(560px,100%)}
+
+.gem{position:relative;width:86px;height:86px;margin:0 auto 34px}
+.gem i{position:absolute;inset:0;border:2px solid var(--scar);transform:rotate(45deg);box-shadow:0 0 24px rgba(255,36,0,.55),inset 0 0 18px rgba(255,36,0,.35);animation:spin 6s linear infinite}
+.gem i:nth-child(2){inset:16px;border-color:var(--egy2);box-shadow:0 0 20px rgba(42,86,232,.7),inset 0 0 14px rgba(42,86,232,.4);animation-direction:reverse;animation-duration:4s}
+.gem i:nth-child(3){inset:32px;background:var(--scar);border:0;box-shadow:0 0 22px var(--scar);animation:pulse 1.6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(405deg)}}
+@keyframes pulse{50%{transform:rotate(45deg) scale(.55);opacity:.6}}
+
+.tag{display:inline-flex;align-items:center;gap:10px;font:600 .74rem 'JetBrains Mono',monospace;letter-spacing:.24em;color:var(--scar);
+  border:1px solid rgba(255,36,0,.55);background:rgba(255,36,0,.08);padding:8px 14px}
+.tag::before{content:"";width:8px;height:8px;background:var(--scar);box-shadow:0 0 10px var(--scar);animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+h1{margin:22px 0 14px;font:900 clamp(2.8rem,10vw,5.2rem)/1 'Cinzel',serif;color:#f6f9fd;text-shadow:0 0 60px rgba(16,52,166,.9)}
+.sub{color:var(--stone);line-height:1.6;max-width:42ch;margin:0 auto 38px}
+
+.meter{text-align:left}
+.meter .top{display:flex;justify-content:space-between;font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--stone);margin-bottom:10px}
+.meter .top b{color:#fff}
+.track{height:12px;background:rgba(127,155,181,.16);border:1px solid rgba(127,155,181,.3);position:relative;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--egy2),var(--scar));box-shadow:0 0 16px rgba(255,36,0,.6);transition:width 2.4s cubic-bezier(.2,.8,.2,1)}
+.fill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.22) 0 8px,transparent 8px 18px);animation:stripes 1s linear infinite}
+@keyframes stripes{to{background-position:18px 0}}
+.log{margin-top:22px;text-align:left;padding:14px 16px;border:1px solid rgba(127,155,181,.25);background:rgba(7,13,34,.6);
+  font:400 .78rem/1.9 'JetBrains Mono',monospace;color:var(--stone);min-height:112px}
+.log div{opacity:0;transform:translateX(-8px);animation:in .5s forwards}
+.log .ok{color:#5dffa8}
+.log .go{color:var(--stone-soft)}
+@keyframes in{to{opacity:1;transform:none}}
+.foot{margin-top:30px;font:400 .72rem 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--stone)}
+@media (prefers-reduced-motion:reduce){*,*::before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="gem" aria-hidden="true"><i></i><i></i><i></i></div>
+  <span class="tag">In progress</span>
+  <h1>Coming Soon</h1>
+  <p class="sub">This project is still being built. Check back soon, something good is on the way.</p>
+
+  <div class="meter">
+    <div class="top"><span>BUILD STATUS</span><b id="pct">0%</b></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <div class="log" id="log" aria-hidden="true"></div>
+  <p class="foot">// STAY TUNED</p>
+</main>
+
+<script>
+/* Change this number to show how far along the project is (0 to 100) */
+const PROGRESS = 60;
+
+const fill = document.getElementById('fill'), pct = document.getElementById('pct'), log = document.getElementById('log');
+setTimeout(() => fill.style.width = PROGRESS + '%', 200);
+
+let n = 0; const start = performance.now();
+(function count(now){
+  n = Math.min(PROGRESS, Math.round(PROGRESS * Math.min(1, (now - start - 200) / 2400)));
+  pct.textContent = Math.max(0, n) + '%';
+  if (n < PROGRESS) requestAnimationFrame(count);
+})(start);
+
+const lines = [
+  ['ok',  '[ok]  project folder created'],
+  ['ok',  '[ok]  idea locked in'],
+  ['go',  '[..]  writing the code'],
+  ['',    '[  ]  polishing and testing']
+];
+lines.forEach((l, i) => setTimeout(() => {
+  const d = document.createElement('div'); d.className = l[0]; d.textContent = l[1]; log.appendChild(d);
+}, 700 + i * 650));
+</script>
+</body>
+</html>
